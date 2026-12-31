@@ -975,7 +975,7 @@
       display: inline-flex !important;
     }
   </style>
-<style data-link-removed-style="">a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+</head>
 <body class="">
 
   <!--
@@ -984,23 +984,10 @@
     (แก้ไขข้อความในเครื่องหมายคำพูดด้านล่างนี้ได้ตลอดเวลา หรือกดปุ่ม "+ ตั้งค่าเบอร์โทรศัพท์" บนหน้าเว็บ)
     =====================================================================
   -->
-  <script id="axi-site-config">
-    window.AXI_SITE_CONFIG = {
-      phoneDisplay: "0638137326",
-      workingHours: "จันทร์–ศุกร์ 09:00–17:00 น."
-    };
-  </script>
+  
 
   <!-- Owner Setup Mode Banner (Visible only in ?admin=1 or Owner Mode) -->
-  <div class="owner-mode-banner" id="ownerModeBanner">
-    <div class="container owner-banner-inner">
-      <span><strong>โหมดตั้งค่าเจ้าของเว็บไซต์:</strong> คุณสามารถเพิ่ม/แก้ไขหมายเลขโทรศัพท์และเวลาทำการ แล้วคัดลอกบล็อกตั้งค่าไปฝังในไฟล์ index.html ได้</span>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-gold btn-sm" id="bannerOpenConfigBtn">+ ตั้งค่าเบอร์โทรศัพท์</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="exitOwnerModeBtn">ดูมุมมองลูกค้าจริง</button>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Sticky Header -->
   <header class="site-header">
@@ -1020,7 +1007,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline-light btn-sm owner-only" id="headerPhoneSetupBtn">แก้ไขเบอร์โทร: 0638137326</button>
+        
         <a href="https://line.me/R/ti/p/@730wyvuo" target="_blank" rel="noopener" class="btn btn-gold btn-sm">
           แอด LINE OA @730wyvuo
         </a>
@@ -1352,14 +1339,12 @@
             <div>
               <div class="contact-card-header">
                 <span class="contact-type">โทรศัพท์ติดต่อ (ในเวลาทำการ)</span>
-                <button type="button" class="btn btn-secondary btn-sm owner-only" id="cardPhoneSetupBtn">
-                  ตั้งค่า / แก้ไขเบอร์โทร
-                </button>
+                
               </div>
               <p class="contact-value" id="phoneDisplayValue"><a href="tel:0638137326" class="phone-dial-link">0638137326</a></p>
               <div class="working-hours-pill" id="hoursDisplayValue">เวลาทำการ: จันทร์–ศุกร์ 09:00–17:00 น.</div>
             </div>
-            <div class="contact-actions" id="phoneActionRow"><a href="tel:0638137326" class="btn btn-gold">โทรติดต่อ 0638137326</a><button type="button" class="btn btn-secondary">คัดลอกเบอร์โทรศัพท์</button></div>
+            <div class="contact-actions" id="phoneActionRow"><a href="tel:0638137326" class="btn btn-gold">โทรติดต่อ 0638137326</a><button type="button" class="btn btn-secondary copy-btn" data-copy="0638137326">คัดลอกเบอร์โทรศัพท์</button></div>
           </div>
 
         </div>
@@ -1377,7 +1362,7 @@
         <p class="footer-meta">
           ฟอนต์มาตรฐาน SIL Open Font License • รักษาความลับข้อมูลลูกค้าตามมาตรฐาน PDPA
         </p>
-        <button type="button" class="footer-admin-trigger" id="footerOwnerToggleBtn" title="สำหรับเจ้าของเว็บไซต์ตั้งค่าหมายเลขโทรศัพท์">ตั้งค่าผู้ดูแล</button>
+        
       </div>
     </div>
   </footer>
@@ -1396,456 +1381,64 @@
   </div>
 
   <!-- Modal 2: Phone Number & Working Hours Configurator -->
-  <div class="modal-backdrop" id="phoneModal" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
-    <div class="modal-panel">
-      <div class="modal-top">
-        <h3 class="modal-title" id="phoneModalTitle">ตั้งค่าหมายเลขโทรศัพท์และวัน-เวลาทำการ</h3>
-        <button type="button" class="modal-close" id="closePhoneModalBtn" aria-label="ปิดหน้าต่าง">✕</button>
-      </div>
+  
 
-      <form id="phoneConfigForm" novalidate="">
-        <div class="form-group">
-          <label class="form-label" for="phoneInput">หมายเลขโทรศัพท์พื้นฐาน (เบอร์ที่ 1 สำหรับแสดงบนหน้าเว็บ)</label>
-          <input type="tel" id="phoneInput" class="form-input" placeholder="เช่น 02-XXX-XXXX หรือ 0XX-XXX-XXXX" autocomplete="tel">
-          <div class="form-hint">เว้นว่างได้หากยังไม่ต้องการแสดงหมายเลขโทรศัพท์บนหน้าเว็บ</div>
-          <div class="form-error" id="phoneErrorMsg">กรุณาระบุเฉพาะตัวเลข ขีด (-) วงเล็บ หรือเครื่องหมาย + ความยาวอย่างน้อย 9 หลัก</div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="hoursInput">วันและเวลาทำการ</label>
-          <input type="text" id="hoursInput" class="form-input" placeholder="เช่น จันทร์–ศุกร์ 09:00–17:00 น. (เว้นวันหยุดราชการ)">
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="submit" class="btn btn-gold">บันทึกแสดงผลบนหน้าเว็บ</button>
-          <button type="button" class="btn btn-secondary" id="clearPhoneBtn">ล้างค่าเบอร์โทร</button>
-        </div>
-      </form>
-
-      <div class="export-ready-panel">
-        <strong style="font-size:0.9rem; color:var(--navy); display:block; margin-bottom:4px;">
-          ส่งออกไฟล์ index.html สำเร็จรูป (สำหรับอัปโหลดขึ้น GitHub Pages)
-        </strong>
-        <p class="form-hint" style="margin:0 0 10px; color:var(--ink-secondary);">
-          เมื่อเปิดไฟล์นี้ด้วยแอป Chrome บนเครื่องแล้วกรอกเบอร์โทรศัพท์ กดปุ่มด้านล่างเพื่อรับไฟล์ <code>index.html</code> ตัวใหม่ที่ฝังเบอร์โทรศัพท์ถาวรและปิดโหมดตั้งค่าอัตโนมัติ (ปลอดภัย ไม่ต้องเปิดแก้โค้ดเอง)
-        </p>
-        <button type="button" class="btn btn-line btn-sm" id="downloadUpdatedHtmlBtn">
-          ดาวน์โหลดไฟล์ index.html ที่ฝังเบอร์โทรแล้ว
-        </button>
-        <div class="export-status" id="exportStatusMsg">บันทึกค่าและเตรียมไฟล์ index.html เรียบร้อยแล้ว</div>
-      </div>
-
-      <div class="code-snippet-box is-visible" id="configSnippetBox">
-        <strong style="font-size:0.88rem; color:var(--navy);">
-          รหัสตรวจสอบสำหรับปลดล็อกปุ่มกดโทรออก (Search &amp; Replace 1 จุดหากต้องการ):
-        </strong>
-        <p class="form-hint" style="margin:4px 0 0;">
-          บล็อกค่าเริ่มต้นที่ถูกฝังในไฟล์:
-        </p>
-        <pre class="code-snippet-pre" id="configSnippetPre">window.AXI_SITE_CONFIG = {
-  phoneDisplay: "0638137326",
-  workingHours: "จันทร์–ศุกร์ 09:00–17:00 น."
-};</pre>
-        <button type="button" class="btn btn-secondary btn-sm" id="copySnippetBtn">คัดลอกบล็อกตั้งค่า</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
+  <script id="axi-main-script">
     (function () {
-      var STORAGE_KEY = 'axi_labs_site_contact_v1';
-
-      function safeLoadSavedConfig() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              return {
-                phoneDisplay: String(parsed.phoneDisplay || '').trim(),
-                workingHours: String(parsed.workingHours || '').trim()
-              };
-            }
-          }
-        } catch (e) {}
-        var base = window.AXI_SITE_CONFIG || {};
-        return {
-          phoneDisplay: String(base.phoneDisplay || '').trim(),
-          workingHours: String(base.workingHours || '').trim()
-        };
-      }
-
-      function safeSaveConfig(cfg) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-        } catch (e) {}
-      }
-
-      var currentConfig = safeLoadSavedConfig();
-
-      var phoneContactCard = document.getElementById('phoneContactCard');
-      var lineHoursLabel = document.getElementById('lineHoursLabel');
-      var phoneDisplayEl = document.getElementById('phoneDisplayValue');
-      var hoursDisplayEl = document.getElementById('hoursDisplayValue');
-      var phoneActionRow = document.getElementById('phoneActionRow');
-      var headerPhoneBtn = document.getElementById('headerPhoneSetupBtn');
-      var cardPhoneBtn = document.getElementById('cardPhoneSetupBtn');
-      var bannerOpenConfigBtn = document.getElementById('bannerOpenConfigBtn');
-      var exitOwnerModeBtn = document.getElementById('exitOwnerModeBtn');
-      var footerOwnerToggleBtn = document.getElementById('footerOwnerToggleBtn');
-      var brandLogoTrigger = document.getElementById('brandLogoTrigger');
-
-      // Check ?admin=1 query parameter for Owner Mode
-      try {
-        if (window.location.search.indexOf('admin=1') !== -1) {
-          document.body.classList.add('is-owner-mode');
-        }
-      } catch (e) {}
-
-      function toggleOwnerMode(forceState) {
-        var next = typeof forceState === 'boolean'
-          ? forceState
-          : !document.body.classList.contains('is-owner-mode');
-        if (next) {
-          document.body.classList.add('is-owner-mode');
-          if (footerOwnerToggleBtn) footerOwnerToggleBtn.textContent = 'ปิดโหมดผู้ดูแล';
-        } else {
-          document.body.classList.remove('is-owner-mode');
-          if (footerOwnerToggleBtn) footerOwnerToggleBtn.textContent = 'ตั้งค่าผู้ดูแล';
-        }
-      }
-
-      if (footerOwnerToggleBtn) {
-        footerOwnerToggleBtn.addEventListener('click', function () {
-          var entering = !document.body.classList.contains('is-owner-mode');
-          toggleOwnerMode(entering);
-          if (entering) openPhoneModal();
-        });
-      }
-      if (exitOwnerModeBtn) {
-        exitOwnerModeBtn.addEventListener('click', function () {
-          toggleOwnerMode(false);
-        });
-      }
-
-      // Optional 3-second long press on header logo to enter Owner Mode
-      var pressTimer = null;
-      if (brandLogoTrigger) {
-        var startPress = function () {
-          clearTimeout(pressTimer);
-          pressTimer = setTimeout(function () {
-            toggleOwnerMode(true);
-            openPhoneModal();
-          }, 2200);
-        };
-        var cancelPress = function () {
-          clearTimeout(pressTimer);
-        };
-        brandLogoTrigger.addEventListener('mousedown', startPress);
-        brandLogoTrigger.addEventListener('touchstart', startPress, { passive: true });
-        brandLogoTrigger.addEventListener('mouseup', cancelPress);
-        brandLogoTrigger.addEventListener('mouseleave', cancelPress);
-        brandLogoTrigger.addEventListener('touchend', cancelPress);
-      }
-
-      function renderPhoneSection() {
-        var phone = currentConfig.phoneDisplay;
-        var hours = currentConfig.workingHours || 'จันทร์–ศุกร์ 09:00–17:00 น.';
-
-        if (lineHoursLabel) {
-          lineHoursLabel.textContent = hours;
-        }
-
-        phoneActionRow.innerHTML = '';
-
-        if (phone) {
-          phoneContactCard.classList.remove('is-hidden-public');
-          phoneDisplayEl.innerHTML = '';
-          phoneDisplayEl.classList.remove('is-empty');
-          hoursDisplayEl.textContent = 'เวลาทำการ: ' + hours;
-          headerPhoneBtn.textContent = 'แก้ไขเบอร์โทร: ' + phone;
-
-          var telClean = phone.replace(/[^0-9+]/g, '');
-          if (telClean.length >= 9) {
-            var numLink = document.createElement('a');
-            numLink.href='tel:' + telClean;
-            numLink.className = 'phone-dial-link';
-            numLink.textContent = phone;
-            phoneDisplayEl.appendChild(numLink);
-
-            var callLink = document.createElement('a');
-            callLink.href='tel:' + telClean;
-            callLink.className = 'btn btn-gold';
-            callLink.textContent = 'โทรติดต่อ ' + phone;
-            phoneActionRow.appendChild(callLink);
-          } else {
-            phoneDisplayEl.textContent = phone;
-          }
-
-          var copyPhoneBtn = document.createElement('button');
-          copyPhoneBtn.type = 'button';
-          copyPhoneBtn.className = 'btn btn-secondary';
-          copyPhoneBtn.textContent = 'คัดลอกเบอร์โทรศัพท์';
-          copyPhoneBtn.addEventListener('click', function () {
-            copyTextWithFeedback(copyPhoneBtn, phone, 'คัดลอกเบอร์แล้ว');
-          });
-          phoneActionRow.appendChild(copyPhoneBtn);
-        } else {
-          phoneContactCard.classList.add('is-hidden-public');
-          phoneDisplayEl.textContent = 'ยังไม่ได้ระบุหมายเลขโทรศัพท์ (ซ่อนจากหน้าเว็บลูกค้าอัตโนมัติ)';
-          phoneDisplayEl.classList.add('is-empty');
-          hoursDisplayEl.textContent = 'เวลาทำการ: ' + hours;
-          headerPhoneBtn.textContent = '+ ตั้งค่าเบอร์โทรศัพท์';
-
-          var addBtn = document.createElement('button');
-          addBtn.type = 'button';
-          addBtn.className = 'btn btn-gold owner-only';
-          addBtn.textContent = '+ เพิ่มหมายเลขโทรศัพท์ & เวลาทำการ';
-          addBtn.addEventListener('click', openPhoneModal);
-          phoneActionRow.appendChild(addBtn);
-        }
-      }
-
       function copyTextWithFeedback(btnEl, text, doneLabel) {
         var original = btnEl.textContent;
         function showDone() {
-          btnEl.textContent = doneLabel || 'คัดลอกแล้ว';
-          setTimeout(function () {
-            btnEl.textContent = original;
-          }, 1600);
+          btnEl.textContent = doneLabel || "คัดลอกเรียบร้อย";
+          setTimeout(function () { btnEl.textContent = original; }, 1600);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(showDone).catch(function () {
-            fallbackCopy(text, showDone);
-          });
+          navigator.clipboard.writeText(text).then(showDone).catch(function () { fallbackCopy(text, showDone); });
         } else {
           fallbackCopy(text, showDone);
         }
       }
-
       function fallbackCopy(text, cb) {
         try {
-          var ta = document.createElement('textarea');
+          var ta = document.createElement("textarea");
           ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
           document.body.appendChild(ta);
           ta.select();
-          document.execCommand('copy');
+          document.execCommand("copy");
           document.body.removeChild(ta);
           if (cb) cb();
         } catch (e) {}
       }
-
-      // Copy buttons for LINE ID and Email
-      var copyBtns = document.querySelectorAll('.copy-btn');
+      var copyBtns = document.querySelectorAll(".copy-btn, button[data-copy]");
       for (var i = 0; i < copyBtns.length; i++) {
         (function (btn) {
-          btn.addEventListener('click', function () {
-            var val = btn.getAttribute('data-copy') || '';
-            copyTextWithFeedback(btn, val, 'คัดลอกเรียบร้อย');
+          btn.addEventListener("click", function () {
+            copyTextWithFeedback(btn, btn.getAttribute("data-copy") || "", "คัดลอกเรียบร้อย");
           });
         })(copyBtns[i]);
       }
-
-      // Phone Modal Logic
-      var phoneModal = document.getElementById('phoneModal');
-      var phoneInput = document.getElementById('phoneInput');
-      var hoursInput = document.getElementById('hoursInput');
-      var phoneErrorMsg = document.getElementById('phoneErrorMsg');
-      var snippetBox = document.getElementById('configSnippetBox');
-      var snippetPre = document.getElementById('configSnippetPre');
-      var copySnippetBtn = document.getElementById('copySnippetBtn');
-
-      function openPhoneModal() {
-        phoneInput.value = currentConfig.phoneDisplay;
-        hoursInput.value = currentConfig.workingHours;
-        phoneErrorMsg.classList.remove('is-visible');
-        updateSnippetPreview();
-        phoneModal.classList.add('is-open');
-        setTimeout(function () {
-          phoneInput.focus();
-        }, 40);
-      }
-
-      function closePhoneModal() {
-        phoneModal.classList.remove('is-open');
-      }
-
-      function updateSnippetPreview() {
-        if (currentConfig.phoneDisplay || currentConfig.workingHours) {
-          var snippet = 'window.AXI_SITE_CONFIG = {\n' +
-            '  phoneDisplay: ' + JSON.stringify(currentConfig.phoneDisplay) + ',\n' +
-            '  workingHours: ' + JSON.stringify(currentConfig.workingHours) + '\n' +
-            '};';
-          snippetPre.textContent = snippet;
-          snippetBox.classList.add('is-visible');
-        } else {
-          snippetBox.classList.remove('is-visible');
-        }
-      }
-
-      headerPhoneBtn.addEventListener('click', openPhoneModal);
-      cardPhoneBtn.addEventListener('click', openPhoneModal);
-      if (bannerOpenConfigBtn) bannerOpenConfigBtn.addEventListener('click', openPhoneModal);
-      document.getElementById('closePhoneModalBtn').addEventListener('click', closePhoneModal);
-
-      document.getElementById('phoneConfigForm').addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var rawPhone = phoneInput.value.trim();
-        var rawHours = hoursInput.value.trim();
-
-        if (rawPhone) {
-          var digitsOnly = rawPhone.replace(/\D/g, '');
-          var validChars = /^[0-9+\-()\s#extEXTต่อ.]+$/.test(rawPhone);
-          if (!validChars || digitsOnly.length < 9 || digitsOnly.length > 15) {
-            phoneErrorMsg.classList.add('is-visible');
-            return;
-          }
-        }
-
-        phoneErrorMsg.classList.remove('is-visible');
-        currentConfig = {
-          phoneDisplay: rawPhone,
-          workingHours: rawHours
-        };
-        safeSaveConfig(currentConfig);
-        renderPhoneSection();
-        updateSnippetPreview();
-      });
-
-      document.getElementById('clearPhoneBtn').addEventListener('click', function () {
-        phoneInput.value = '';
-        hoursInput.value = '';
-        phoneErrorMsg.classList.remove('is-visible');
-        currentConfig = { phoneDisplay: '', workingHours: '' };
-        safeSaveConfig(currentConfig);
-        renderPhoneSection();
-        updateSnippetPreview();
-      });
-
-      copySnippetBtn.addEventListener('click', function () {
-        copyTextWithFeedback(copySnippetBtn, snippetPre.textContent, 'คัดลอกบล็อกตั้งค่าแล้ว');
-      });
-
-      var downloadUpdatedHtmlBtn = document.getElementById('downloadUpdatedHtmlBtn');
-      var exportStatusMsg = document.getElementById('exportStatusMsg');
-
-      if (downloadUpdatedHtmlBtn) {
-        downloadUpdatedHtmlBtn.addEventListener('click', function () {
-          var rawPhone = phoneInput.value.trim();
-          var rawHours = hoursInput.value.trim() || 'จันทร์–ศุกร์ 09:00–17:00 น.';
-
-          if (rawPhone) {
-            var digitsOnly = rawPhone.replace(/\D/g, '');
-            var validChars = /^[0-9+\-()\s#extEXTต่อ.]+$/.test(rawPhone);
-            if (!validChars || digitsOnly.length < 9 || digitsOnly.length > 15) {
-              phoneErrorMsg.classList.add('is-visible');
-              return;
-            }
-          }
-
-          phoneErrorMsg.classList.remove('is-visible');
-          currentConfig = {
-            phoneDisplay: rawPhone,
-            workingHours: rawHours
-          };
-          safeSaveConfig(currentConfig);
-          renderPhoneSection();
-          updateSnippetPreview();
-
-          try {
-            var cloneRoot = document.documentElement.cloneNode(true);
-            var cloneBody = cloneRoot.querySelector('body');
-            if (cloneBody) {
-              cloneBody.classList.remove('is-owner-mode');
-            }
-            var cloneAdminBtn = cloneRoot.querySelector('#footerOwnerToggleBtn');
-            if (cloneAdminBtn) {
-              cloneAdminBtn.textContent = 'ตั้งค่าผู้ดูแล';
-            }
-            var cloneImgs = cloneRoot.querySelectorAll('img[data-orig-src]');
-            for (var k = 0; k < cloneImgs.length; k++) {
-              cloneImgs[k].setAttribute('src', cloneImgs[k].getAttribute('data-orig-src'));
-              cloneImgs[k].removeAttribute('data-fbk');
-            }
-            var cloneQrBox = cloneRoot.querySelector('#qrSlotBox');
-            if (cloneQrBox) {
-              cloneQrBox.setAttribute('hidden', '');
-            }
-            var openModals = cloneRoot.querySelectorAll('.modal-backdrop.is-open');
-            for (var m = 0; m < openModals.length; m++) {
-              openModals[m].classList.remove('is-open');
-            }
-            var cfgScript = cloneRoot.querySelector('#axi-site-config');
-            if (cfgScript) {
-              cfgScript.textContent = '\n    window.AXI_SITE_CONFIG = {\n' +
-                '      phoneDisplay: ' + JSON.stringify(rawPhone) + ',\n' +
-                '      workingHours: ' + JSON.stringify(rawHours) + '\n' +
-                '    };\n  ';
-            }
-            var fullHtml = '<!doctype html>\n' + cloneRoot.outerHTML;
-            var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-            var dlUrl = URL.createObjectURL(blob);
-            var tempA = document.createElement('a');
-            tempA.href = dlUrl;
-            tempA.download = 'index.html';
-            document.body.appendChild(tempA);
-            tempA.click();
-            document.body.removeChild(tempA);
-            setTimeout(function () {
-              URL.revokeObjectURL(dlUrl);
-            }, 2000);
-
-            if (exportStatusMsg) {
-              exportStatusMsg.classList.add('is-visible');
-              setTimeout(function () {
-                exportStatusMsg.classList.remove('is-visible');
-              }, 4000);
-            }
-          } catch (e) {}
-        });
-      }
-
-      // Lightbox Modal Logic
-      var lightboxModal = document.getElementById('lightboxModal');
-      var lightboxImg = document.getElementById('lightboxImg');
-      var lightboxTitle = document.getElementById('lightboxTitle');
-
-      var thumbBtns = document.querySelectorAll('.portfolio-thumb-btn');
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var thumbBtns = document.querySelectorAll(".portfolio-thumb-btn");
       for (var j = 0; j < thumbBtns.length; j++) {
         (function (btn) {
-          btn.addEventListener('click', function () {
-            var imgEl = btn.querySelector('img');
-            var title = btn.getAttribute('data-lightbox-title') || '';
+          btn.addEventListener("click", function () {
+            var imgEl = btn.querySelector("img");
+            var title = btn.getAttribute("data-lightbox-title") || "";
             lightboxTitle.textContent = title;
-            lightboxImg.src = imgEl ? imgEl.src : '';
+            lightboxImg.src = imgEl ? imgEl.src : "";
             lightboxImg.alt = title;
-            lightboxModal.classList.add('is-open');
+            lightboxModal.classList.add("is-open");
           });
         })(thumbBtns[j]);
       }
-
-      function closeLightbox() {
-        lightboxModal.classList.remove('is-open');
-      }
-
-      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
-
-      // Close modals on backdrop click or Escape
-      window.addEventListener('click', function (ev) {
-        if (ev.target === lightboxModal) closeLightbox();
-        if (ev.target === phoneModal) closePhoneModal();
-      });
-
-      window.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') {
-          closeLightbox();
-          closePhoneModal();
-        }
-      });
-
-      renderPhoneSection();
+      function closeLightbox() { lightboxModal.classList.remove("is-open"); }
+      var closeBtn = document.getElementById("closeLightboxBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+      window.addEventListener("click", function (ev) { if (ev.target === lightboxModal) closeLightbox(); });
+      window.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeLightbox(); });
     })();
   </script>
 
